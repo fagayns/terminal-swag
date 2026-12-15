@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Собери свой терминал</title>
+    <link rel="stylesheet" href="./styles/theme.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="terminal-window" aria-label="Терминал в браузере">
+        <header class="terminal-bar">
+          <span class="terminal-dot terminal-dot--red" aria-hidden="true"></span>
+          <span class="terminal-dot terminal-dot--yellow" aria-hidden="true"></span>
+          <span class="terminal-dot terminal-dot--green" aria-hidden="true"></span>
+          <span class="terminal-tab">sandbox</span>
+          <span id="tab-path" class="terminal-tab-path">/</span>
+        </header>
+
+        <div id="terminal-output" class="terminal-output" role="log" aria-live="polite"></div>
+
+        <form id="terminal-form" class="terminal-form" autocomplete="off">
+          <label for="terminal-input" class="terminal-prompt">
+            <span>user@sandbox</span>
+            <span id="prompt-path">/</span>
+            <span aria-hidden="true">❯</span>
+          </label>
+          <input
+            id="terminal-input"
+            class="terminal-input"
+            name="command"
+            type="text"
+            spellcheck="false"
+            aria-label="Команда терминала"
+          >
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
