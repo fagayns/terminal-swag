@@ -128,6 +128,47 @@ export function createTerminal({ fs, rootElement }) {
     input.focus();
   }
 
+  async function runSwagAnimation() {
+    input.disabled = true;
+
+    const frames = [
+      [
+        "    /\\_/\\",
+        "   ( o.o )",
+        "    > ^ <",
+      ],
+      [
+        "   /\\_/\\",
+        "  ( -.- )",
+        "   > ^ <",
+      ],
+      [
+        "   /\\_/\\",
+        "  ( ^_^ )",
+        "   > ^ <",
+      ],
+      [
+        "  /\\_/\\  ✦",
+        " ( o_o )",
+        "  > ^ <",
+      ],
+      [
+        "  /\\_/\\  ✦",
+        " ( O_O )",
+        "  > ^ <  SWAG!",
+      ],
+    ];
+
+    for (const frame of frames) {
+      appendLine(frame.join("\n"), "hint");
+      await sleep(180);
+    }
+
+    appendLine("Котик одобряет твой swag.", "success");
+    input.disabled = false;
+    input.focus();
+  }
+
   function addHistory(command) {
     const trimmed = command.trim();
     if (!trimmed) {
@@ -183,6 +224,8 @@ export function createTerminal({ fs, rootElement }) {
 
     if (result.animation === "hack") {
       await runHackAnimation();
+    } else if (result.animation === "swag") {
+      await runSwagAnimation();
     }
 
     updatePath();

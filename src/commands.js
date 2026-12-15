@@ -237,6 +237,15 @@ function commandCoffee(args) {
   };
 }
 
+function commandSwag(args) {
+  const argumentError = requireNoArguments("swag", args);
+  if (argumentError) {
+    return error(argumentError);
+  }
+
+  return { animation: "swag", lines: [] };
+}
+
 function commandTheme(args, currentTheme) {
   const availableThemes = ["dark", "cyberpunk", "retro", "grandma"];
 
@@ -320,6 +329,8 @@ export function executeCommand(fs, tokens, context = {}) {
       return commandHack(args);
     case "coffee":
       return commandCoffee(args);
+    case "swag":
+      return commandSwag(args);
     case "theme":
       return commandTheme(args, context.currentTheme ?? "dark");
     case "sudo":
