@@ -22,6 +22,8 @@ function commandHelp() {
       line("help  ls [-a] [путь]  cd [путь]  pwd"),
       line("cat <путь>  mkdir <путь>  touch <путь>"),
       line("echo [текст]  clear  history"),
+      line("fortune  cowsay [текст]  hack  coffee"),
+      line("theme [cyberpunk|retro|grandma]"),
     ],
   };
 }
@@ -171,6 +173,115 @@ function commandHistory(args, history) {
   };
 }
 
+function commandFortune(args) {
+  const argumentError = requireNoArguments("fortune", args);
+  if (argumentError) {
+    return error(argumentError);
+  }
+
+  const fortunes = [
+    "Не бойся ошибиться: виртуальная ФС всегда терпелива.",
+    "Лучший способ понять терминал — набрать help.",
+    "Сегодня твой путь начинается с pwd.",
+    "Сначала ls, потом cd — и всё станет яснее.",
+  ];
+
+  return {
+    lines: [line(fortunes[Math.floor(Math.random() * fortunes.length)], "hint")],
+  };
+}
+
+function commandCowsay(args) {
+  const text = args.join(" ") || "Moo!";
+  const width = Math.max(3, text.length);
+
+  return {
+    lines: [
+      line(` ${"─".repeat(width + 2)}`),
+      line(`< ${text} >`),
+      line(` ${"─".repeat(width + 2)}`),
+      line("        \\   ^__^"),
+      line("         \\  (oo)\\_______"),
+      line("            (__)\")\\       )\\/\\"),
+      line("                ||----w |"),
+      line("                ||     ||"),
+    ],
+  };
+}
+
+function commandHack(args) {
+  const argumentError = requireNoArguments("hack", args);
+  if (argumentError) {
+    return error(argumentError);
+  }
+
+  return { animation: "hack", lines: [] };
+}
+
+function commandCoffee(args) {
+  const argumentError = requireNoArguments("coffee", args);
+  if (argumentError) {
+    return error(argumentError);
+  }
+
+  return {
+    lines: [
+      line("      ( ("),
+      line("       ) )"),
+      line("    ........"),
+      line("    |      |]"),
+      line("    \\      /"),
+      line("     `----'"),
+      line("Кофе готов. Виртуальный заряд: 100%.", "success"),
+    ],
+  };
+}
+
+function commandTheme(args, currentTheme) {
+  const availableThemes = ["dark", "cyberpunk", "retro", "grandma"];
+
+  if (args.length === 0) {
+    return {
+      lines: [
+        line(`Текущая тема: ${currentTheme}`),
+        line(`Доступные темы: ${availableThemes.join(", ")}`),
+      ],
+    };
+  }
+
+  if (args.length > 1) {
+    return error("theme: лишние аргументы");
+  }
+
+  const theme = args[0];
+  if (!availableThemes.includes(theme)) {
+    return error(`theme: неизвестная тема ${theme}`);
+  }
+
+  return {
+    theme,
+    lines: [line(`Тема переключена: ${theme}`, "success")],
+  };
+}
+
+function commandEasterEgg(name) {
+  switch (name) {
+    case "sudo":
+      return error("sudo: в виртуальном терминале нет реальных прав root.");
+    case "rm":
+      return error("rm: виртуальная ФС защищена от удаления.");
+    case "matrix":
+      return {
+        lines: [
+          line("Следуй за белым кроликом.", "hint"),
+          line("Но это всё ещё только терминал."),
+        ],
+      };
+    default:
+      return error(`command not found: ${name}`);
+  }
+}
+
 export function executeCommand(fs, tokens, context = {}) {
   if (tokens.length === 0) {
     return { lines: [] };
@@ -201,6 +312,20 @@ export function executeCommand(fs, tokens, context = {}) {
       return commandClear(args);
     case "history":
       return commandHistory(args, context.history ?? []);
+    case "fortune":
+      return commandFortune(args);
+    case "cowsay":
+      return commandCowsay(args);
+    case "hack":
+      return commandHack(args);
+    case "coffee":
+      return commandCoffee(args);
+    case "theme":
+      return commandTheme(args, context.currentTheme ?? "dark");
+    case "sudo":
+    case "rm":
+    case "matrix":
+      return commandEasterEgg(name);
     default:
       return error(`command not found: ${name}`);
   }

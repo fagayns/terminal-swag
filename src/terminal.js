@@ -2,6 +2,7 @@ import { executeCommand } from "./commands.js";
 import { parseInput } from "./parser.js";
 
 const HISTORY_KEY = "terminal.history";
+const THEME_KEY = "terminal.theme";
 
 function loadHistory() {
   try {
@@ -29,6 +30,25 @@ function saveHistory(history) {
   }
 }
 
+function loadTheme() {
+  try {
+    const theme = localStorage.getItem(THEME_KEY);
+    return ["dark", "cyberpunk", "retro", "grandma"].includes(theme)
+      ? theme
+      : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Текущая тема остаётся доступной до обновления страницы.
+  }
+}
+
 export function createTerminal({ fs, rootElement }) {
   const output = rootElement.querySelector("#terminal-output");
   const form = rootElement.querySelector("#terminal-form");
@@ -43,6 +63,8 @@ export function createTerminal({ fs, rootElement }) {
   let history = loadHistory();
   let historyIndex = history.length;
   let historyDraft = "";
+  let currentTheme = loadTheme();
+  let bootFinished = rootElement.dataset?.boot !== "true";
 
   function appendLine(text, kind = "normal") {
     const line = document.createElement("div");
@@ -56,6 +78,54 @@ export function createTerminal({ fs, rootElement }) {
     const path = fs.getCwdPath();
     promptPath.textContent = path === "/" ? "~" : `~${path}`;
     tabPath.textContent = path;
+  }
+
+  function applyTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.dataset.terminalTheme = theme;
+    saveTheme(theme);
+  }
+
+  function sleep(milliseconds) {
+    return new Promise((resolve) => {
+      setTimeout(resolve, milliseconds);
+    });
+  }
+
+  async function runBootSequence() {
+    input.disabled = true;
+
+    const bootLines = [
+      ["sandbox kernel 1.0.0", "hint"],
+      ["mounting virtual filesystem ... ok", "success"],
+      ["loading command modules ... ok", "success"],
+      ["secure text renderer ... active", "success"],
+      ["ready. type help", "hint"],
+    ];
+
+    for (const [text, kind] of bootLines) {
+      appendLine(text, kind);
+      await sleep(140);
+    }
+
+    bootFinished = true;
+    input.disabled = false;
+    input.focus();
+  }
+
+  async function runHackAnimation() {
+    input.disabled = true;
+    appendLine("Фейковый взлом запущен...", "hint");
+
+    for (let progress = 0; progress <= 100; progress += 10) {
+      const filled = Math.floor(progress / 10);
+      appendLine(`[${"#".repeat(filled)}${".".repeat(10 - filled)}] ${progress}%`, "hint");
+      await sleep(90);
+    }
+
+    appendLine("Доступ получен. Это была только анимация.", "success");
+    input.disabled = false;
+    input.focus();
   }
 
   function addHistory(command) {
@@ -72,7 +142,11 @@ export function createTerminal({ fs, rootElement }) {
     saveHistory(history);
   }
 
-  function submitCommand() {
+  async function submitCommand() {
+    if (!bootFinished || input.disabled) {
+      return;
+    }
+
     const rawInput = input.value;
     input.value = "";
     historyIndex = history.length;
@@ -90,7 +164,10 @@ export function createTerminal({ fs, rootElement }) {
       return;
     }
 
-    const result = executeCommand(fs, parsed.tokens, { history });
+    const result = executeCommand(fs, parsed.tokens, {
+      history,
+      currentTheme,
+    });
 
     if (result.clear) {
       output.replaceChildren();
@@ -100,12 +177,20 @@ export function createTerminal({ fs, rootElement }) {
       appendLine(item.text, item.kind);
     }
 
+    if (result.theme) {
+      applyTheme(result.theme);
+    }
+
+    if (result.animation === "hack") {
+      await runHackAnimation();
+    }
+
     updatePath();
   }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    submitCommand();
+    void submitCommand();
   });
 
   input.addEventListener("keydown", (event) => {
@@ -130,7 +215,14 @@ export function createTerminal({ fs, rootElement }) {
     }
   });
 
+  applyTheme(currentTheme);
   appendLine("Добро пожаловать! Введи help для списка команд.", "success");
   updatePath();
-  input.focus();
+
+  if (rootElement.dataset?.boot === "true") {
+    void runBootSequence();
+  } else {
+    bootFinished = true;
+    input.focus();
+  }
 }

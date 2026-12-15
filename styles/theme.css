@@ -23,6 +23,60 @@
   --shadow: rgb(0 0 0 / 52%);
 }
 
+:root[data-terminal-theme="cyberpunk"] {
+  --page-start: #080812;
+  --page-end: #18082b;
+  --orb-one: rgb(255 30 180 / 24%);
+  --orb-two: rgb(0 235 255 / 20%);
+  --window-bg: rgb(12 10 26 / 84%);
+  --window-border: rgb(255 71 215 / 22%);
+  --accent: #ff48c4;
+  --prompt-user: #ff48c4;
+  --prompt-path: #41edf5;
+  --prompt-chevron: #ffe55e;
+  --directory: #41edf5;
+  --hint: #ffe55e;
+}
+
+:root[data-terminal-theme="retro"] {
+  --page-start: #20110a;
+  --page-end: #3a1f12;
+  --orb-one: rgb(255 168 60 / 20%);
+  --orb-two: rgb(121 255 100 / 10%);
+  --window-bg: rgb(39 22 12 / 90%);
+  --window-border: rgb(255 184 92 / 25%);
+  --text: #ffd590;
+  --muted: #c79861;
+  --accent: #ff9f43;
+  --prompt-user: #ffbd68;
+  --prompt-path: #9cff83;
+  --prompt-chevron: #ff9f43;
+  --directory: #9cff83;
+  --hint: #ffd590;
+}
+
+:root[data-terminal-theme="grandma"] {
+  --page-start: #efe5d6;
+  --page-end: #d9c6b2;
+  --orb-one: rgb(180 110 148 / 16%);
+  --orb-two: rgb(116 159 125 / 16%);
+  --window-bg: rgb(255 249 239 / 82%);
+  --window-border: rgb(94 67 50 / 18%);
+  --bar-bg: rgb(241 229 213 / 86%);
+  --border: rgb(94 67 50 / 12%);
+  --text: #503a31;
+  --muted: #806e63;
+  --accent: #9a607e;
+  --prompt-user: #9a607e;
+  --prompt-path: #557d61;
+  --prompt-chevron: #9a607e;
+  --error: #aa3f50;
+  --success: #477b58;
+  --directory: #557d61;
+  --hint: #866285;
+  --shadow: rgb(91 72 61 / 18%);
+}
+
 * {
   box-sizing: border-box;
 }

@@ -33,8 +33,11 @@ function createInitialTree() {
         "key.txt": file("Ключ найден."),
       }),
       "clue.txt": file("Ищи дальше: cd chamber, затем cat key.txt."),
+      "final.txt": file("Квест пройден! Ты использовал cd, ls и cat."),
     }),
     ".secret": file("Ты нашёл скрытый файл."),
+    ".easter-egg": file("Секретный файл: иногда help не показывает всё."),
+    ".coffee-secret": file("Здесь прячется ещё одна чашка."),
     "README.txt": file("Собери свой терминал — учебный проект."),
   });
 }

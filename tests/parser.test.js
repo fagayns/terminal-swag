@@ -113,6 +113,9 @@ test("вывод <script> остаётся текстом, а не HTML", () => 
   const previousLocalStorage = globalThis.localStorage;
 
   globalThis.document = {
+    documentElement: {
+      dataset: {},
+    },
     createElement() {
       return new FakeElement();
     },
