@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Собери свой терминал</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    >
     <link rel="stylesheet" href="./styles/theme.css">
   </head>
   <body>
@@ -21,9 +27,9 @@
 
         <form id="terminal-form" class="terminal-form" autocomplete="off">
           <label for="terminal-input" class="terminal-prompt">
-            <span>user@sandbox</span>
-            <span id="prompt-path">/</span>
-            <span aria-hidden="true">❯</span>
+            <span class="terminal-prompt__user">user@sandbox</span>
+            <span id="prompt-path" class="terminal-prompt__path">~</span>
+            <span class="terminal-prompt__chevron" aria-hidden="true">❯</span>
           </label>
           <input
             id="terminal-input"
@@ -33,6 +39,7 @@
             spellcheck="false"
             aria-label="Команда терминала"
           >
+          <span class="terminal-cursor" aria-hidden="true"></span>
         </form>
       </section>
     </main>

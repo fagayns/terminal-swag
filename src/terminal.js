@@ -49,11 +49,12 @@ export function createTerminal({ fs, rootElement }) {
     line.className = `terminal-line terminal-line--${kind}`;
     line.textContent = text;
     output.append(line);
+    output.scrollTop = output.scrollHeight;
   }
 
   function updatePath() {
     const path = fs.getCwdPath();
-    promptPath.textContent = path;
+    promptPath.textContent = path === "/" ? "~" : `~${path}`;
     tabPath.textContent = path;
   }
 

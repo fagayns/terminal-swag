@@ -44,7 +44,11 @@ function commandLs(fs, args) {
 
   try {
     const names = fs.listDirectory(path ?? formatPath(fs.getCwd()), includeHidden);
-    return { lines: names.length > 0 ? [line(names.join("  "))] : [] };
+    return {
+      lines: names.length > 0
+        ? [line(names.join("  "), "directory")]
+        : [],
+    };
   } catch (caught) {
     if (!(caught instanceof FileSystemError)) {
       throw caught;
